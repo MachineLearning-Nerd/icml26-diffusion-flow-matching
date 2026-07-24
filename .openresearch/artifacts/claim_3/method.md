@@ -10,8 +10,13 @@ The implementation solves this implicit rule exactly and records the residual
 for every step. It propagates the same singular-target Gaussian witness from
 Claim 2, whose linear drift makes endpoint KL exact.
 
-For the claim of acceleration, the checker solves the displayed Theorem 2 and
-Theorem 3 inequalities for their smallest admissible integer grid sizes at a
-matched normalized tolerance. This directly compares `delta^-4` with
-`log(1/delta)` rather than using an arbitrary threshold. SymPy independently
-checks cubic dimensional order.
+For the claim of acceleration, the primary checker independently doubles and
+binary-searches the minimum integer resources for which exact propagated
+Euler KL reaches a fixed target. It records the immediately preceding KL and
+requires that value to miss, so the first-hit claim is machine checked.
+Neither resource budget comes from the theorem formula. The 18 cases cover
+three dimensions, three horizons, and two tolerances.
+
+The displayed Theorem 2/Theorem 3 bound comparison remains in
+`raw_complexity.csv` only as secondary source-context. SymPy independently
+checks the schedule recurrence and cubic dimensional rate consequence.

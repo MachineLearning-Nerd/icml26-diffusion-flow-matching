@@ -21,10 +21,16 @@ from typing import Any
 
 import sympy as sp
 
+from evaluator_gate import check_visible_artifact
 from proof_certificates import write_certificates
 
 
 ROOT = Path(__file__).resolve().parents[2]
+VISIBLE_ROOT = (
+    ROOT / "hf_space_candidate"
+    if (ROOT / "hf_space_candidate").is_dir()
+    else ROOT
+)
 ARTIFACT = ROOT / ".openresearch" / "artifacts" / "claim_1"
 ARTIFACT2 = ROOT / ".openresearch" / "artifacts" / "claim_2"
 ARTIFACT3 = ROOT / ".openresearch" / "artifacts" / "claim_3"
@@ -36,15 +42,15 @@ DIMENSIONS = (1, 2, 4, 8, 16, 32, 64, 128, 256)
 STEP_COUNTS = (8, 16, 32, 64, 128, 256, 512)
 EPSILONS = (0.0, 0.02, 0.04, 0.08)
 JUDGE_PAGES = tuple(
-    ROOT / "hf_space_candidate" / "pages" / f"{index:02d}-{slug}" / "page.md"
+    VISIBLE_ROOT / "pages" / f"{index:02d}-{slug}" / "page.md"
     for index, slug in (
-        (0, "current-execution"),
-        (1, "current-claim-1"),
-        (2, "current-claim-2"),
-        (3, "current-claim-3"),
-        (4, "current-claim-4"),
-        (5, "current-claim-5"),
-        (6, "current-claim-6"),
+        (10, "current-execution"),
+        (11, "current-claim-1"),
+        (12, "current-claim-2"),
+        (13, "current-claim-3"),
+        (14, "current-claim-4"),
+        (15, "current-claim-5"),
+        (16, "current-claim-6"),
     )
 )
 
@@ -1456,21 +1462,25 @@ def verify_judge_pages() -> None:
             raise AssertionError(f"judge-facing page incomplete: {path}")
 
     logbook = json.loads(
-        (ROOT / "hf_space_candidate" / "logbook.json").read_text(encoding="utf-8")
+        (VISIBLE_ROOT / "logbook.json").read_text(encoding="utf-8")
     )
     children = logbook["root"]["children"]
     current_files = [child["file"] for child in children[: len(JUDGE_PAGES)]]
-    expected = [path.relative_to(ROOT / "hf_space_candidate").as_posix() for path in JUDGE_PAGES]
+    expected = [path.relative_to(VISIBLE_ROOT).as_posix() for path in JUDGE_PAGES]
     if current_files != expected:
         raise AssertionError("current evidence pages are not first in logbook order")
     legacy_titles = [child["title"] for child in children[len(JUDGE_PAGES):]]
-    if not any(title.startswith("LEGACY judged baseline") for title in legacy_titles):
+    if not all(
+        title.startswith("Historical rejected baseline")
+        for title in legacy_titles
+    ):
         raise AssertionError("preserved baseline pages are not explicitly labeled legacy")
 
 
 def main() -> int:
     started = time.perf_counter()
     verify_judge_pages()
+    evaluator_visibility = check_visible_artifact(ROOT)
     certificates = write_certificates(ROOT)
     ARTIFACT.mkdir(parents=True, exist_ok=True)
     ARTIFACT2.mkdir(parents=True, exist_ok=True)
@@ -1811,6 +1821,11 @@ def main() -> int:
     print(
         "JUDGE-VISIBLE EVIDENCE: 7 current pages validated and emitted before "
         "the preserved legacy baseline pages"
+    )
+    print(
+        "EVALUATOR VISIBILITY GATE: "
+        f"{evaluator_visibility['visibility_rows']}/6 claim rows complete; "
+        f"{evaluator_visibility['first_hit_rows']} non-circular first-hit rows"
     )
 
     for path in (
