@@ -12,7 +12,7 @@ Status: **PUBLISHED; AWAITING LIVE JUDGE**
 | Judge head for that score | `22e4c6ccfea63d39df4fd57db0ddacb2a505b040` |
 | Published Hugging Face revision | `adc03f7da795a88a5c7aaa19aa44ea6c2787c78a` |
 | Strict blind forecast for candidate | 6/12, confidence 0.95 |
-| Winning branch | `orx/recorded-blind-review-release-gate` |
+| Winning branch | `release/recorded-blind-review` |
 | Winning Git SHA | `e62e0f84de8bb5b9dd5cc5e8d7d6365c49b48787` |
 | Final ORX run | `e4e94c1c-fbe1-466f-aeb9-3f561b0b890a`, done |
 | Fixed command | `uv sync --frozen && uv run --frozen python repro/src/verify_fm.py` |
@@ -24,20 +24,20 @@ yet been evaluated by the live judge.
 
 The research descended through a stacked sequence:
 
-1. `orx/evaluator-complete-proof-and-first-hit-evidence` replaced the
+1. `research/claim-3-first-hit-evidence` replaced the
    formula-selected Claim 3 budget with 18 exact-KL first-hit searches.
-2. `orx/evaluator-visible-complete-evidence-gate` created seven canonical
+2. `audit/evaluator-visibility-gate` created seven canonical
    pages with direct code, environment, data, checker, control, and limitation
    links.
-3. `orx/downloaded-space-self-contained-rerun` made the fixed command
+3. `audit/downloaded-space-rerun` made the fixed command
    regenerate evaluator-visible paths without Git metadata.
-4. `orx/executable-controls-and-provenance-alignment` replaced declarative
+4. `audit/controls-provenance` replaced declarative
    controls with 18 executed mutations and aligned evidence provenance.
-5. `orx/final-evaluator-red-team-candidate` added the public report, figures,
+5. `release/evaluator-red-team` added the public report, figures,
    notebook updates, current linked evidence, and exact release gate.
-6. `orx/canonical-space-provenance-alignment` fixed the only clean-room
+6. `audit/canonical-space-provenance` fixed the only clean-room
    provenance inconsistency.
-7. `orx/recorded-blind-review-release-gate` preserved the fresh blind review
+7. `release/recorded-blind-review` preserved the fresh blind review
    and file-access ledger in the evaluator-visible tree.
 
 All seven runs used the same fixed command and local CPU.

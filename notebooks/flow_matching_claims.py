@@ -234,7 +234,7 @@ def _(mo):
         they do not estimate hidden constants, establish tightness, or replace
         the paper's proofs.
 
-        [Read the evaluator-red-team report on GitHub](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/blob/master/reports/evaluator-red-team/report.md).
+        [Read the evaluator-red-team report on GitHub](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/blob/main/reports/evaluator-red-team/report.md).
         """
     )
     return

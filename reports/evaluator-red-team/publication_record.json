@@ -4,7 +4,7 @@
   "previous_judge_revision": "22e4c6ccfea63d39df4fd57db0ddacb2a505b040",
   "previous_official_score": "5/12",
   "published_revision": "adc03f7da795a88a5c7aaa19aa44ea6c2787c78a",
-  "winning_branch": "orx/recorded-blind-review-release-gate",
+  "winning_branch": "release/recorded-blind-review",
   "winning_git_sha": "e62e0f84de8bb5b9dd5cc5e8d7d6365c49b48787",
   "publication_mode": "Hugging Face text-only commit API",
   "upload_path_count": 102,

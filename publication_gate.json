@@ -1,29 +1,75 @@
 {
-  "paper": "zl3akehFBq",
-  "tests_passed": true,
-  "publication_gate_passed": true,
-  "claims_verified": 6,
+  "schema_version": 2,
+  "repository": "MachineLearning-Nerd/icml26-diffusion-flow-matching",
+  "legacy_repository": "MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching",
+  "paper": {
+    "title": "Diffusion Flow Matching: Dimension-Improved KL Bounds and Wasserstein Guarantees",
+    "authors": [
+      "Marta Gentiloni Silveri",
+      "Giovanni Conforti",
+      "Alain Durmus"
+    ],
+    "arxiv": "2606.16610",
+    "openreview": "zl3akehFBq"
+  },
+  "claims": [
+    {
+      "id": 1,
+      "source": "Theorem 1",
+      "status": "VERIFIED_SCOPED",
+      "evidence": "252 exact independent-Gaussian rows, symbolic d3 versus d4 factors, epsilon2 checks, and three rejected controls",
+      "limitation": "A solvable family does not prove the universal KL inequality or tightness"
+    },
+    {
+      "id": 2,
+      "source": "Theorem 2",
+      "status": "VERIFIED_SCOPED",
+      "evidence": "648 exact early-stopped rows, H3-false/H4-true singular witness, symbolic factor, 50-digit recurrence, and three rejected controls",
+      "limitation": "The universal relaxed-assumption inequality is not reconstructed"
+    },
+    {
+      "id": 3,
+      "source": "Theorem 3",
+      "status": "VERIFIED_SCOPED",
+      "evidence": "80 schedule rows, 36 bound-context rows, 18 exact-KL first hits, and three rejected controls",
+      "limitation": "The comparison uses the displayed bound and an exact Gaussian witness"
+    },
+    {
+      "id": 4,
+      "source": "Theorem 4",
+      "status": "VERIFIED_SCOPED",
+      "evidence": "1008 correlated-Gaussian W2 rows, assumption certificates, independent matrix checker, and three rejected controls",
+      "limitation": "The universal stochastic W2 theorem and hidden constants remain outside the audit"
+    },
+    {
+      "id": 5,
+      "source": "Corollary 3",
+      "status": "VERIFIED_SCOPED",
+      "evidence": "280 unequal-product Gaussian rows, marginal H8 and block-identity checks, independent W2 checker, and three rejected controls",
+      "limitation": "General dynamics inherit Theorem 4 and non-Gaussian H8 families are not covered"
+    },
+    {
+      "id": 6,
+      "source": "Section 5 and equations 178-193",
+      "status": "VERIFIED_SCOPED",
+      "evidence": "27 nonzero integration-by-parts rows with quadrature, analytic, symbolic, and negative-control checks",
+      "limitation": "The surrounding multivariate stochastic estimate is not mechanized end to end"
+    }
+  ],
   "claims_total": 6,
-  "arxiv": "2606.16610",
+  "claims_verified_scoped": 6,
+  "claims_blocked": 0,
+  "evidence_release_gate_passed": true,
+  "publication_gate_passed": false,
+  "strict_publication_gate": "NOT_READY",
+  "publication_gate_reason": "Finite exact Gaussian families and local calculus certificates do not replace complete formal proofs of the universal stochastic theorems.",
+  "negative_controls_total": 18,
+  "negative_controls_rejected": 18,
+  "fixed_command": "uv sync --frozen && uv run --frozen python repro/src/verify_fm.py",
   "official_score": "5/12",
   "current_judged_revision": "22e4c6ccfea63d39df4fd57db0ddacb2a505b040",
-  "published_candidate_revision": "f2b258ac5c887a907b40ae0a6176236c0d574016",
-  "published_at": "2026-07-24T00:32:19Z",
-  "second_candidate_evidence_run": "0a539277-4fa4-4894-8623-a823aeaf193b",
-  "second_candidate_regression_run": "35859b3d-6244-4e21-91bc-95a0b8582462",
-  "second_candidate_regression_git_sha": "116e6f6fade7dc7b11a414668d9540bb9563cc8f",
-  "second_candidate_regression_duration_seconds": 30,
-  "second_candidate_regression_log_bytes": 476941,
-  "second_candidate_parent_paths_preserved": 79,
-  "second_candidate_non_logbook_paths_byte_identical": 78,
-  "second_candidate_upload_paths": 10,
-  "second_candidate_delete_operations": 0,
-  "second_candidate_upload_allowlist_sha256": "db4710359514224c90f0b19b90e3ad6839d6137157777560bebf1eb64005286a",
-  "second_candidate_text_manifest_sha256": "56898cee20be5ab288aa528b87ff9e98434df7ce601eeb6d1e85109589a423d4",
-  "second_candidate_published": true,
-  "independent_download_verified": true,
-  "verified_upload_hash_count": 10,
-  "published_remote_path_count": 88,
-  "requires_explicit_publication_approval": false,
-  "judge_status": "awaiting judge"
+  "published_candidate_revision": "adc03f7da795a88a5c7aaa19aa44ea6c2787c78a",
+  "candidate_status": "awaiting judge",
+  "strict_blind_forecast": "6/12",
+  "live_score_claimed_beyond_official": false
 }

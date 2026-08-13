@@ -220,15 +220,15 @@ all ten upload hashes and preserved all 78 non-logbook files from the prior
 judged revision byte-for-byte.
 
 The stacked lineage is available on the
-[baseline branch](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/frozen-judged-baseline-with-uv-lock),
-[Claim 1](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/claim-1-exact-gaussian-theorem-audit),
-[Claim 2](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/claim-2-conditional-only-early-stopping),
-[Claim 3](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/claim-3-exact-non-uniform-schedule),
-[Claim 4](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/claim-4-exact-wasserstein-decomposition),
-[Claim 5](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/claim-5-independent-marginal-specialization),
-[Claim 6 scientific winner](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/claim-6-integration-by-parts-mechanism),
-the [first release candidate](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/cumulative-evidence-release-candidate),
-[judge-visible evidence](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/judge-visible-executed-evidence),
-and the [second release candidate](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/second-cumulative-evidence-release-candidate).
+[baseline branch](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/baseline/judged-3d-toy),
+[Claim 1](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/research/claim-1-exact-gaussian),
+[Claim 2](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/research/claim-2-conditional-early-stop),
+[Claim 3](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/research/claim-3-nonuniform-schedule),
+[Claim 4](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/research/claim-4-wasserstein),
+[Claim 5](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/research/claim-5-independent-marginals),
+[Claim 6 scientific winner](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/research/claim-6-integration-by-parts),
+the [first release candidate](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/release/first-cumulative-evidence),
+[judge-visible evidence](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/release/judge-visible-evidence),
+and the [second release candidate](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/release/second-cumulative-evidence).
 The [command ledger](commands.md) records the exact fixed command and the
 experiment lifecycle.

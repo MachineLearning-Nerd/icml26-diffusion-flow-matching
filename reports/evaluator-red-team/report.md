@@ -135,9 +135,9 @@ score remains 5/12. The candidate was published as Hugging Face revision
 and is awaiting the live evaluator; no score increase is claimed in advance.
 
 Important branches:
-[non-circular first-hit evidence](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/evaluator-complete-proof-and-first-hit-evidence),
-[evaluator visibility gate](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/evaluator-visible-complete-evidence-gate),
-[downloaded-Space rerun](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/downloaded-space-self-contained-rerun),
-[executable mutation controls](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/executable-controls-and-provenance-alignment),
+[non-circular first-hit evidence](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/research/claim-3-first-hit-evidence),
+[evaluator visibility gate](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/audit/evaluator-visibility-gate),
+[downloaded-Space rerun](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/audit/downloaded-space-rerun),
+[executable mutation controls](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/audit/controls-provenance),
 and the
-[published release gate](https://github.com/MachineLearning-Nerd/icml26-repro-zl3akehFBq-flow-matching/tree/orx/recorded-blind-review-release-gate).
+[published release gate](https://github.com/MachineLearning-Nerd/icml26-diffusion-flow-matching/tree/release/recorded-blind-review).
